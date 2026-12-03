@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inventario Rápido +1</title>
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            background: #121212;
+            color: #f5f5f5;
+            margin: 0;
+            padding: 12px;
+        }
+
+        .bar {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        select,
+        button,
+        input {
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #333;
+            background: #1e1e1e;
+            color: #fff;
+            font-size: 15px;
+        }
+
+        button.primary {
+            background: #d9480f;
+            border-color: #d9480f;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #video {
+            width: 100%;
+            max-height: 240px;
+            background: #000;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .status {
+            margin: 8px 0;
+            padding: 8px 12px;
+            border-radius: 8px;
+            background: #1d262b;
+            font-size: 14px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        th,
+        td {
+            border-bottom: 1px solid #2a2a2a;
+            padding: 8px 6px;
+            text-align: left;
+        }
+
+        .nuevo {
+            color: #ffa94d;
+            font-weight: bold;
+        }
+
+        .ok {
+            color: #69db7c;
+        }
+
+        .dif {
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bar">
+        <select id="seccionSelect">
+            <option value="TODAS">Sección: Todas</option>
+            <option value="CABALLERO" selected>Sección: Caballero</option>
+            <option value="DAMA">Sección: Dama</option>
+        </select>
+        <button class="primary" id="btnToggleCam">Iniciar cámara</button>
+    </div>
+
+    <video id="video" playsinline muted></video>
+    <div class="status" id="estado">Listo. Pulsa "Iniciar cámara" para escanear.</div>
+
+    <div class="bar">
+        <input type="text" id="manualCode" placeholder="Código manual si está borroso..." style="flex:1;" />
+        <button id="btnAddManual">+1</button>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Info</th>
+                <th>Base</th>
+                <th>Físico</th>
+                <th>Dif</th>
+            </tr>
+        </thead>
+        <tbody id="tablaBody"></tbody>
+    </table>
+
+    <script src="https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
