@@ -112,6 +112,10 @@
             Cargar Excel
             <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" />
         </label>
+        <label class="btn-file">
+            Cargar catálogo
+            <input type="file" id="catalogInput" accept=".xlsx,.xls,.csv" />
+        </label>
         <select id="seccionSelect">
             <option value="TODAS">Sección: Todas</option>
             <option value="CABALLERO" selected>Sección: Caballero</option>
@@ -155,7 +159,7 @@
     </table>
 
     <script src="https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js"></script>
-    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
     <script src="app.js"></script>
 </body>
 
