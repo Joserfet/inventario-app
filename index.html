@@ -23,25 +23,46 @@
 
         select,
         button,
-        input {
+        input,
+        label.btn-file {
             padding: 10px;
             border-radius: 8px;
             border: 1px solid #333;
             background: #1e1e1e;
             color: #fff;
-            font-size: 15px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        label.btn-file input {
+            display: none;
         }
 
         button.primary {
             background: #d9480f;
             border-color: #d9480f;
             font-weight: bold;
-            cursor: pointer;
+        }
+
+        button.hold-scan {
+            width: 100%;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: bold;
+            background: #2b8a3e;
+            border-color: #2b8a3e;
+            touch-action: none;
+            user-select: none;
+        }
+
+        button.hold-scan.active {
+            background: #e67700;
+            border-color: #e67700;
         }
 
         #video {
             width: 100%;
-            max-height: 240px;
+            max-height: 220px;
             background: #000;
             border-radius: 10px;
             object-fit: cover;
@@ -52,20 +73,20 @@
             padding: 8px 12px;
             border-radius: 8px;
             background: #1d262b;
-            font-size: 14px;
+            font-size: 13px;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
             margin-top: 10px;
-            font-size: 14px;
+            font-size: 13px;
         }
 
         th,
         td {
             border-bottom: 1px solid #2a2a2a;
-            padding: 8px 6px;
+            padding: 7px 5px;
             text-align: left;
         }
 
@@ -87,16 +108,33 @@
 
 <body>
     <div class="bar">
+        <label class="btn-file">
+            Cargar Excel
+            <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" />
+        </label>
         <select id="seccionSelect">
             <option value="TODAS">Sección: Todas</option>
             <option value="CABALLERO" selected>Sección: Caballero</option>
             <option value="DAMA">Sección: Dama</option>
+            <option value="NIÑOS">Sección: Niños</option>
+            <option value="NIÑAS">Sección: Niñas</option>
+            <option value="ACCESORIO">Sección: Accesorio</option>
         </select>
-        <button class="primary" id="btnToggleCam">Iniciar cámara</button>
+        <button id="btnExport">Exportar .xlsx</button>
+        <button id="btnReset">Reiniciar</button>
+    </div>
+
+    <div class="bar">
+        <button class="primary" id="btnToggleCam" style="flex:1;">Preparar cámara</button>
     </div>
 
     <video id="video" playsinline muted></video>
-    <div class="status" id="estado">Listo. Pulsa "Iniciar cámara" para escanear.</div>
+
+    <div class="bar" style="margin-top:8px;">
+        <button class="hold-scan" id="btnHoldScan">MANTÉN PULSADO PARA ESCANEAR</button>
+    </div>
+
+    <div class="status" id="estado">Carga tu Excel o usa los datos de prueba. Pulsa "Preparar cámara".</div>
 
     <div class="bar">
         <input type="text" id="manualCode" placeholder="Código manual si está borroso..." style="flex:1;" />
@@ -107,7 +145,7 @@
         <thead>
             <tr>
                 <th>Código</th>
-                <th>Info</th>
+                <th>Descripción</th>
                 <th>Base</th>
                 <th>Físico</th>
                 <th>Dif</th>
@@ -117,6 +155,7 @@
     </table>
 
     <script src="https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js"></script>
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
     <script src="app.js"></script>
 </body>
 
